@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F4A33">
+<title>7 天 AI 保险启动计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* DAC workshop palette: deep green, orange accent, gold for the winner */
+:root{--deep:#0F4A33;--green:#1E6B42;--mint:#D3E8DC;--pale:#EEF6F1;--orange:#E8792F;--gold:#F5C451;--ink:#16352A;--muted:#5B6B65;--line:#D3E4DA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--pale)}
+h1,h2,h3{margin:0;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600}
+.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.byline{font-size:12px;color:var(--muted);text-align:center;margin:18px 0 0;line-height:1.5}
+
+</style>
+<style>
+/* VOICE: a coach handing you a filled-in plan, warm and direct
+   IDEA: a pocket planner: answer a few questions, get a 7-day launch card with AI prompts
+   PICTURE: the live plan card (positioning line, target maths, 7 days) that fills as you answer
+   COLOUR: DAC deep green header, white cards, orange for actions, gold for the goal
+   LAYOUT: one column: header, 3 short question cards, then the plan, prompts and save buttons */
+body{background:var(--pale)}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{background:radial-gradient(120% 90% at 50% 0%,#1E6B42,var(--deep) 70%);color:#fff;padding:20px 0 26px;text-align:center}
+
+.kick{color:var(--gold);font-weight:700;font-size:13px}
+h1{font-size:clamp(26px,7vw,36px);font-weight:900;margin:6px 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--mint);font-size:15px}
+.steps{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.steps span{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-size:13px;font-weight:700}
+main{padding:18px 0 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.card h2{font-size:19px;font-weight:900;color:var(--deep);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card h2 .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:15px}
+label.q{display:block;font-weight:700;margin:14px 0 8px;font-size:15px}
+label.q:first-of-type{margin-top:0}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:15px}
+.opt.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--orange);height:32px}
+.range b{flex:none;min-width:86px;text-align:right;font-size:22px;font-weight:900;color:var(--orange)}
+/* the plan */
+.plan{background:var(--deep);color:#fff;border:0}
+.plan h2{color:var(--gold)}
+.pos{font-size:clamp(20px,5.4vw,26px);font-weight:900;line-height:1.35;margin:0 0 16px;text-wrap:balance}
+.pos em{font-style:normal;color:var(--gold)}
+.maths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.maths div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 8px;text-align:center}
+.maths b{display:block;font-size:clamp(26px,7vw,34px);font-weight:900;color:var(--gold);line-height:1.1}
+.maths span{font-size:13px;color:var(--mint)}
+.note{font-size:12px;color:var(--mint);margin:8px 0 0}
+.days{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.days li{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:10px;align-items:center;background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer}
+.days .d{height:44px;border-radius:12px;display:grid;place-items:center;background:var(--pale);color:var(--deep);font-weight:900;font-size:13px;line-height:1.1;text-align:center}
+.days .t{font-size:15px;line-height:1.45}
+.days .t small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.days .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:900}
+.days li.done .box{background:var(--green);border-color:var(--green)}
+.days li.done .t{text-decoration:line-through;color:var(--muted)}
+.days li.today .d{background:var(--orange);color:#fff}
+.prog{height:10px;border-radius:10px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.progtxt{font-size:13px;color:var(--mint);margin-top:6px;text-align:right}
+/* prompts */
+.pr{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#FAFCFB}
+.pr h3{font-size:16px;font-weight:900;color:var(--deep);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr p{margin:8px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap;color:var(--ink)}
+.copy{flex:none;min-height:40px;padding:0 14px;border-radius:10px;background:var(--orange);color:#fff;font-weight:700;font-size:14px}
+.copy.ok{background:var(--green)}
+.tag{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted)}
+.actions{display:grid;gap:10px;margin-top:16px}
+.btn{min-height:50px;border-radius:14px;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.main{background:var(--orange);color:#fff}
+.btn.alt{background:#fff;color:var(--deep);border:1.5px solid var(--line)}
+.btn.wa{background:#1FA855;color:#fff}
+.compl{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.6}
+.byline{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--deep);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;transition:.25s;z-index:9;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media print{header .steps,.card.ask,.actions,.copy,.toast{display:none!important}body{background:#fff}.plan{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kick">AI 大师班 · 行动计划</div>
+    <h1>我的 7 天 AI 保险启动计划</h1>
+    <p>回答 3 个小问题，马上拿到你的行动表和 5 个 AI 提示词</p>
+    <div class="steps"><span>① 关于你</span><span>② 客户</span><span>③ 目标</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card ask">
+    <h2><span class="n">1</span>关于你</h2>
+    <label class="q" for="name">你的名字</label>
+    <input type="text" id="name" maxlength="20" placeholder="例如：Michelle Tan" autocomplete="name">
+    <label class="q">你现在是</label>
+    <div class="opts" data-key="stage" data-single></div>
+  </section>
+
+  <section class="card ask">
+    <h2><span class="n">2</span>你想帮助谁？</h2>
+    <label class="q">目标客户（选 1 个）</label>
+    <div class="opts" data-key="market" data-single></div>
+    <label class="q">他们最担心什么？（可选多个）</label>
+    <div class="opts" data-key="worries"></div>
+  </section>
+
+  <section class="card ask">
+    <h2><span class="n">3</span>你的 30 天目标</h2>
+    <label class="q" for="goal">30 天内，你想见多少位客户做保障检视？</label>
+    <div class="range"><input type="range" id="goal" min="4" max="40" step="1" value="12"><b id="goalOut">12 位</b></div>
+    <label class="q">你会在哪里经营个人品牌？（可选多个）</label>
+    <div class="opts" data-key="channels"></div>
+  </section>
+
+  <section class="card plan" id="plan">
+    <h2>我的启动计划</h2>
+    <p class="pos" id="pos"></p>
+    <div class="maths">
+      <div><b id="mMeet">12</b><span>30 天约见</span></div>
+      <div><b id="mContact">60</b><span>需要联系</span></div>
+      <div><b id="mDaily">3</b><span>每天联系</span></div>
+    </div>
+    <p class="note">估算：大约每联系 5 人，约到 1 位见面；按每月 22 个工作天计算。</p>
+    <ol class="days" id="days"></ol>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="progtxt" id="progTxt">0 / 7 天完成</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">AI</span>你的 5 个 AI 提示词</h2>
+    <p class="hint" style="margin:0">已经填好你的资料。点「复制」，贴到 ChatGPT 就能用。</p>
+    <div id="prompts"></div>
+    <div class="actions">
+      <button class="btn main" id="copyAll">复制整份计划 + 提示词</button>
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">用 WhatsApp 发给自己</a>
+      <button class="btn alt" id="print">打印 / 存成 PDF</button>
+    </div>
+    <p class="compl">提醒：AI 写的内容只是草稿。发布前请按你所属保险公司的合规要求检查，不要承诺回报，也不要放客户的个人资料进 AI。</p>
+  </section>
+  <p class="byline">你的答案只存在这台手机，不会上传。</p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const OPTS = {
+    stage: ["新人顾问", "入行 1–3 年", "资深顾问", "准备加入保险业"],
+    market: ["年轻家庭", "新手爸妈", "中小企业老板", "上班族白领", "大学毕业新鲜人", "准备退休人士"],
+    worries: ["医疗费用", "收入中断", "孩子教育", "退休生活", "意外与重病", "储蓄理财", "企业与员工保障"],
+    channels: ["Facebook", "Instagram", "小红书", "TikTok", "WhatsApp", "LinkedIn"],
+  };
+  const EN = { "年轻家庭": "a young Malaysian family", "新手爸妈": "new parents with a baby", "中小企业老板": "a small business owner", "上班族白领": "a young office professional", "大学毕业新鲜人": "a fresh graduate", "准备退休人士": "a couple nearing retirement" };
+  const DEF = { name: "", stage: "新人顾问", market: "年轻家庭", worries: ["医疗费用", "收入中断"], channels: ["Facebook", "WhatsApp"], goal: 12, done: [], start: null };
+  let st = { ...DEF };
+  try { st = { ...DEF, ...JSON.parse(localStorage.getItem("dac-plan") || "{}") }; } catch {}
+  if (!st.start) st.start = new Date().toISOString().slice(0, 10);
+  const save = () => { try { localStorage.setItem("dac-plan", JSON.stringify(st)); } catch {} };
+
+  // option chips
+  document.querySelectorAll(".opts").forEach((box) => {
+    const key = box.dataset.key, single = box.hasAttribute("data-single");
+    const draw = () => box.replaceChildren(...OPTS[key].map((o) => {
+      const b = document.createElement("button");
+      const on = single ? st[key] === o : st[key].includes(o);
+      b.className = "opt" + (on ? " on" : ""); b.type = "button"; b.textContent = o;
+      b.setAttribute("aria-pressed", on);
+      b.onclick = () => {
+        if (single) st[key] = o;
+        else st[key] = on ? st[key].filter((x) => x !== o) : [...st[key], o];
+        save(); draw(); render();
+      };
+      return b;
+    }));
+    draw();
+  });
+  $("name").value = st.name;
+  $("name").oninput = (e) => { st.name = e.target.value.trim().slice(0, 20); save(); render(); };
+  $("goal").value = st.goal;
+  $("goal").oninput = (e) => { st.goal = +e.target.value; save(); render(); };
+
+  const join = (a, d) => (a.length ? a.join("、") : d);
+  const toast = (t) => { const x = $("toast"); x.textContent = t; x.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => x.classList.remove("show"), 1600); };
+  const copy = async (text, btn) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+    if (btn) { btn.textContent = "已复制 ✓"; btn.classList.add("ok"); setTimeout(() => { btn.textContent = "复制"; btn.classList.remove("ok"); }, 1500); }
+    toast("已复制，贴到 ChatGPT 就能用");
+  };
+
+  let planText = "";
+  const render = () => {
+    const name = st.name || "我", W = join(st.worries, "保障规划"), M = st.market, CH = join(st.channels, "社交媒体");
+    const meet = st.goal, contact = meet * 5, daily = Math.ceil(contact / 22), week = Math.ceil(meet / 4);
+    // positioning line
+    const pos = $("pos"); pos.replaceChildren();
+    const add = (t, em) => { const n = em ? document.createElement("em") : document.createTextNode(t); if (em) n.textContent = t; pos.append(n); };
+    add("我是"); add(name, 1); add("，我帮助"); add(M, 1); add("安心面对"); add(W, 1); add("。");
+    $("mMeet").textContent = meet; $("mContact").textContent = contact; $("mDaily").textContent = daily;
+    $("goalOut").textContent = meet + " 位";
+
+    const DAYS = [
+      ["今天", "定位 + 个人品牌：用提示词①写好自我介绍，更新 " + CH + " 简介", "15 分钟"],
+      ["第 2 天", "列出 50 位暖名单（亲友、旧同事、同学），存进 Excel 或 Google Sheet", "30 分钟"],
+      ["第 3 天", "用提示词②发出前 " + daily * 2 + " 条问候讯息，先关心、不推销", "20 分钟"],
+      ["第 4 天", "用提示词③做好 7 天贴文日历，在 " + CH + " 发第一篇", "30 分钟"],
+      ["第 5 天", "用今天的参考图 + Google Flow（提示词④）做一支 8 秒视频并发布", "40 分钟"],
+      ["第 6 天", "约好本周 " + week + " 位客户见面，用提示词⑤准备保障检视问题", "30 分钟"],
+      ["第 7 天", "复盘：记下联系、回复、约见人数，问 AI 下周怎么做得更好", "15 分钟"],
+    ];
+    const dayIdx = Math.max(0, Math.min(6, Math.floor((Date.now() - new Date(st.start + "T00:00:00").getTime()) / 864e5)));
+    $("days").replaceChildren(...DAYS.map(([d, t, time], i) => {
+      const li = document.createElement("li");
+      const done = st.done.includes(i);
+      li.className = (done ? "done" : "") + (i === dayIdx && !done ? " today" : "");
+      li.setAttribute("role", "checkbox"); li.setAttribute("aria-checked", done); li.tabIndex = 0;
+      const a = document.createElement("span"); a.className = "d"; a.textContent = d;
+      const b = document.createElement("span"); b.className = "t"; b.textContent = t;
+      const sm = document.createElement("small"); sm.textContent = "约 " + time; b.append(sm);
+      const c = document.createElement("span"); c.className = "box"; c.textContent = done ? "✓" : "";
+      li.append(a, b, c);
+      const toggle = () => { st.done = done ? st.done.filter((x) => x !== i) : [...st.done, i]; save(); render(); if (!done) toast(st.done.length === 7 ? "7 天完成！你已经正式起跑 🎉".replace(" 🎉", "") : "完成一项，继续加油！"); };
+      li.onclick = toggle; li.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } };
+      return li;
+    }));
+    $("progBar").style.width = (st.done.length / 7) * 100 + "%";
+    $("progTxt").textContent = st.done.length + " / 7 天完成";
+
+    const P = [
+      ["① 个人品牌自我介绍", "ChatGPT",
+        `你是保险行业的个人品牌顾问。请帮我写 3 个版本的自我介绍（每个 60 字以内），用在 ${CH} 的个人简介。\n我叫${name}，是${st.stage}，我专门帮助${M}，解决他们对${W}的担心。\n语气：真诚、专业、有温度。不要夸大承诺，不要提回报率。`],
+      ["② 暖名单问候讯息", "ChatGPT",
+        `我是保险顾问${name}，准备联系以前的同学、同事和朋友。请写 3 条 WhatsApp 问候讯息（每条 50 字以内），对象是${M}。\n先真心关心对方近况，再轻轻提到我现在帮助${M}做${W}方面的保障规划，最后邀请喝咖啡聊 15 分钟。不要有推销感。`],
+      ["③ 7 天贴文日历", "ChatGPT",
+        `请帮我做一个 7 天的 ${CH} 内容日历。对象：${M}；主题围绕：${W}。\n每天给我：贴文标题、开头第一句、配图建议、行动呼吁（例如私讯我做免费保障检视）。\n语气有温度、容易懂，用真实生活例子，不要吓人，也不要承诺回报。`],
+      ["④ 8 秒视频提示词", "Google Flow（英文）",
+        `Create an 8-second photorealistic video. A friendly Malaysian insurance advisor (use my uploaded reference photo, keep my face and outfit the same) sits with ${EN[M] || "a client"} at a bright, cozy café. Warm daylight, slow camera push-in. The advisor smiles, listens, then points to a simple protection plan on a tablet; the client nods and relaxes. Calm, trustworthy mood, 16:9.`],
+      ["⑤ 保障检视问题", "ChatGPT",
+        `下周我要和一位${M}见面做保障检视。请帮我准备 10 个开放式问题，了解他们的家庭、收入、现有保障，以及对${W}的担心。\n问题要自然、像聊天，不像审问，并按「暖场 → 现况 → 担心 → 目标」排序。最后给我一句温和的结尾，邀请下一次见面。`],
+    ];
+    $("prompts").replaceChildren(...P.map(([h, tool, text]) => {
+      const d = document.createElement("div"); d.className = "pr";
+      const h3 = document.createElement("h3");
+      const span = document.createElement("span"); span.textContent = h;
+      const btn = document.createElement("button"); btn.className = "copy"; btn.textContent = "复制";
+      btn.onclick = () => copy(text, btn);
+      h3.append(span, btn);
+      const p = document.createElement("p"); p.textContent = text;
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "用在：" + tool;
+      d.append(h3, p, tag); return d;
+    }));
+
+    planText = `【我的 7 天 AI 保险启动计划】\n${pos.textContent}\n\n30 天目标：约见 ${meet} 位 → 需要联系约 ${contact} 人 → 每天联系约 ${daily} 人\n\n` +
+      DAYS.map(([d, t], i) => `${st.done.includes(i) ? "✅" : "⬜"} ${d}：${t}`).join("\n") +
+      "\n\n" + P.map(([h, tool, t]) => `${h}（${tool}）\n${t}`).join("\n\n") + "\n\n— AI 大师班";
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent(planText.slice(0, 3500));
+  };
+
+  $("copyAll").onclick = (e) => copy(planText, null);
+  $("print").onclick = () => window.print();
+  render();
+}
+</script>
+</body>
+</html>
